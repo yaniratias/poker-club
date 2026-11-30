@@ -19,3 +19,39 @@ button,input,select{min-height:44px}button{touch-action:manipulation}input,selec
 @media(min-width:900px){main{max-width:1240px;padding-inline:32px}#app>section.hero:not(.game-hero):not(.live-hero){max-width:640px;margin-inline:auto}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.game-layout>section{margin-top:0}.game-layout>section:not(.participants):nth-child(2):not(:last-child){grid-column:2}.game-layout>section.participants{grid-column:2}.game-layout>section:first-child{grid-column:1;grid-row:span 2}.poker-table{max-width:570px}.champ-section{max-width:1000px;margin-inline:auto}.rank-table td,.rank-table th{font-size:17px;padding:16px 8px}nav button{font-size:16px;padding-inline:24px}.live-section{max-width:100%}}
 @media(max-width:600px){main{padding-top:10px;padding-inline:10px}h1{font-size:22px}section{padding:12px}.total{font-size:34px}.metrics{margin:10px 0}.metrics strong{font-size:20px}.metrics div{font-size:12px}.seat{min-height:44px}.entry-row button{font-size:13px;padding-inline:8px}.qty-control input{width:48px;font-size:16px}.qty-control .qty-step{width:44px;padding:2px}.rank-table th,.rank-table td{font-size:11px;padding:10px 2px}.rank-table th:nth-child(2){width:21%}.rank-table th:first-child{width:11%}.rank-table th:nth-child(5){width:23%}.rank-table .name-link{font-size:12px}.entry-dialog{padding:12px}.entry-history{min-width:410px}.entry-history td,.entry-history th{font-size:12px}.count-table{min-width:0;table-layout:fixed}.count-table th,.count-table td{font-size:11px;padding:7px 2px;overflow-wrap:anywhere}.count-table td:nth-child(4){white-space:normal}.count-table input{width:100%;min-width:0;font-size:16px;padding:5px 2px}.champ-metrics small{font-size:11px}.champ-metrics strong{font-size:15px}.live-table th,.live-table td{font-size:12px}.live-table .name-link{font-size:14px}.live-controls .row>button{flex:1 1 auto}.entry-dialog .name-link{min-height:44px}}
 @media(max-width:360px){.qty-control{gap:3px}.entry-row{gap:4px}.entry-row button{font-size:12px}.rank-table th,.rank-table td{font-size:10px}.champ-metrics{gap:4px}.champ-metrics>div{padding:8px 2px}}
+
+/* V7: poker-inspired visual identity, entry metrics and share formats */
+body{background-color:#0b1711;background-image:radial-gradient(ellipse at 50% 0,#24483088,transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23b79c59' stroke-opacity='.085'%3E%3Cg transform='translate(15 18) rotate(-14 22 28)'%3E%3Crect width='44' height='56' rx='5'/%3E%3Cpath d='M22 14C18 23 8 25 12 33Q17 40 22 34Q27 40 32 33C36 25 26 23 22 14M22 34v9m-6 0h12'/%3E%3C/g%3E%3Cg transform='translate(112 108)'%3E%3Ccircle r='25' stroke-width='3'/%3E%3Ccircle r='17' stroke-dasharray='5 5' stroke-width='3'/%3E%3Ccircle r='10'/%3E%3C/g%3E%3Cpath d='M129 20l7 10-7 10-7-10zM40 129l6 9-6 9-6-9z'/%3E%3C/g%3E%3C/svg%3E")}
+header h1{letter-spacing:.015em;text-shadow:0 2px 12px #d8b66b28}
+section{box-shadow:0 6px 22px #0002;border-color:#40513d}
+.hero{background:radial-gradient(ellipse at 50% 20%,#2c553b,#173423 80%);position:relative;overflow:hidden;isolation:isolate}
+.hero:not(.game-hero):not(.live-hero){background-image:linear-gradient(130deg,#1d3c29ed,#12281ded),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M45 18C39 30 25 36 31 45Q38 55 45 46Q52 55 59 45C65 36 51 30 45 18M45 46v15m-9 0h18' fill='none' stroke='%23d4b36a' stroke-width='1.5'/%3E%3C/svg%3E")}
+.poker-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;opacity:.37}
+.card-fan{position:absolute;left:20px;top:28px;display:flex;direction:ltr;transform:rotate(-11deg)}
+.card-fan span{display:flex;align-items:flex-start;justify-content:center;width:44px;height:64px;background:linear-gradient(140deg,#fff4d5,#d3c69d);color:#1d2923;border:1px solid #d4b36a;border-radius:5px;box-shadow:0 3px 6px #0007;font:700 17px Georgia,serif;padding:5px 2px;transform:rotate(-9deg)}
+.card-fan span+span{margin-left:-18px;transform:rotate(6deg)}
+.card-fan span:nth-child(2),.card-fan span:nth-child(3){color:#9c3138}
+.card-fan span:nth-child(4){transform:rotate(19deg)}
+.chip-stack{position:absolute;top:37px;right:29px;width:76px;height:70px;transform:rotate(12deg)}
+.chip-stack i{position:absolute;width:47px;height:47px;border-radius:50%;background:radial-gradient(circle,#bca25e 0 23%,#213d2b 24% 50%,transparent 51%),repeating-conic-gradient(#e8cf92 0 15deg,#85512e 15deg 45deg);border:2px solid #efd395;box-shadow:0 2px 4px #0007}
+.chip-stack i:nth-child(2){left:21px;top:22px;background:radial-gradient(circle,#e3bd74 0 24%,#9c3f3f 25% 50%,transparent 51%),repeating-conic-gradient(#f2dcaa 0 15deg,#a34d49 15deg 45deg)}
+.chip-stack i:nth-child(3){left:-6px;top:29px;background:radial-gradient(circle,#e3bd74 0 24%,#1d483c 25% 50%,transparent 51%),repeating-conic-gradient(#f2dcaa 0 15deg,#356d5b 15deg 45deg)}
+.champ-head{position:relative;isolation:isolate;overflow:hidden;border:1px solid #6d6543;border-radius:16px;background:radial-gradient(ellipse,#34553a,#1b3325);padding:22px 8px;margin-bottom:16px}
+.champ-head .poker-decor{opacity:.65}
+.champ-section{background:linear-gradient(155deg,#294a34,#14281c 65%);border-color:#746346}
+.champ-winner{box-shadow:inset 0 0 20px #e7c8790b,0 3px 18px #0003}
+.rank-table tbody tr:first-child{background:transparent}.rank-table tbody tr:nth-child(even):not(.rank-winner):not(.total-row){background:#20392a}
+.rank-table tbody tr.rank-winner{background:#34492b}.rank-table .total-row,.live-table .total-row{background:#304d35}
+.rank-table .buy-count,.live-table .buy-count{font-weight:800;color:#e7c879;font-size:clamp(16px,2.5vw,22px)}
+.sort-note{color:#b7c6bd;font-size:12px;text-align:center;line-height:1.5;margin:8px 0}
+.player-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 14px}
+.player-metrics>div{background:#203b2c;border:1px solid #48604a;min-width:0;text-align:center;border-radius:11px;padding:10px 4px}
+.player-metrics small{display:block;font-size:12px;line-height:1.3}
+.player-metrics strong{display:block;color:#f4f0e5;font-size:clamp(17px,2.6vw,24px);font-variant-numeric:tabular-nums;margin-top:5px;overflow-wrap:anywhere}
+.player-metrics .buyin-metric{border-color:#a78e53;background:#30452b}
+.player-metrics .buyin-metric strong{font-size:clamp(32px,5vw,44px);line-height:1;color:#e7c879}
+.player-title .name-link{font-size:20px}.player-title small{font-size:13px}
+.share-dialog h2{font-size:23px;text-align:center}.share-dialog button.wide{min-height:48px;margin-top:9px}
+.live-hero .poker-decor{opacity:.44}
+@media(max-width:600px){.card-fan{left:-3px;top:22px;transform:rotate(-11deg) scale(.75);transform-origin:top left}.chip-stack{right:2px;top:28px;transform:rotate(12deg) scale(.73);transform-origin:top right}.hero .poker-decor{opacity:.22}.champ-head .poker-decor{opacity:.38}.player-metrics{gap:5px}.player-metrics small{font-size:11px}.player-metrics strong{font-size:18px}.player-metrics .buyin-metric strong{font-size:34px}.player-title .name-link{font-size:18px}.rank-table .buy-count,.live-table .buy-count{font-size:18px}}
+@media(max-width:360px){.player-metrics small{font-size:10px}.player-metrics strong{font-size:15px}.player-metrics .buyin-metric strong{font-size:30px}}
