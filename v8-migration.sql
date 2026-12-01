@@ -48,7 +48,7 @@ create policy owner_rename_player on public.poker_players for update to authenti
 -- Make the archive limit concurrency safe; no image data in audit tables.
 create function poker_private.limit_media() returns trigger language plpgsql set search_path='' as $$
 begin
- perform 1 from public.poker_groups where id=new.group_id for update;
+ perform pg_advisory_xact_lock(hashtextextended(new.group_id::text,0));
  if tg_table_name='poker_hall' and tg_op='INSERT' and (select count(*) from public.poker_hall where group_id=new.group_id)>=100 then raise exception 'Gallery limit: 100 images'; end if;
  return new;
 end $$;
@@ -111,4 +111,6 @@ create or replace function poker_private.read_live_game(p_token uuid) returns js
  'reconciliations',coalesce((select jsonb_agg(jsonb_build_object('game_id',g.id,'shortage_cents',r.shortage_cents,'deductions',r.deductions,'snapshot',r.snapshot)) from public.poker_reconciliations r where r.game_id=g.id and r.snapshot=poker_private.game_snapshot(g.id)),'[]'::jsonb))
  from poker_private.live_links l join public.poker_games g on g.id=l.game_id where l.token=p_token
 $$;
+create trigger audit_round_returns after insert on public.poker_round_returns for each row execute function poker_private.audit_change();
+create trigger audit_reconciliation after insert or update or delete on public.poker_reconciliations for each row execute function poker_private.audit_change();
 notify pgrst,'reload schema';
