@@ -104,7 +104,7 @@ grant execute on function public.poker_save_reconciliation(uuid,integer,jsonb,te
 create or replace function poker_private.read_live_game(p_token uuid) returns jsonb language sql stable security definer set search_path='' as $$
  select jsonb_build_object(
  'game',jsonb_build_object('id',g.id,'started_at',g.started_at,'ended_at',g.ended_at,'buyin_cents',g.buyin_cents,'buyin_chips',g.buyin_chips),
- 'players',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'name',p.name,'seat_no',r.seat_no,'avatar',coalesce(pr.avatar,'♠'),'photo',case when pr.share_photo then pr.photo else null end) order by r.seat_no nulls last,p.name) from public.poker_roster r join public.poker_players p on p.id=r.player_id and p.group_id=r.group_id left join public.poker_profiles pr on pr.player_id=p.id and pr.group_id=r.group_id where r.game_id=g.id and r.group_id=g.group_id),'[]'::jsonb),
+ 'players',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'name',p.name,'seat_no',r.seat_no,'avatar',coalesce(pr.avatar,'♠'),'photo_rev',case when pr.share_photo then md5(pr.photo) else null end) order by r.seat_no nulls last,p.name) from public.poker_roster r join public.poker_players p on p.id=r.player_id and p.group_id=r.group_id left join public.poker_profiles pr on pr.player_id=p.id and pr.group_id=r.group_id where r.game_id=g.id and r.group_id=g.group_id),'[]'::jsonb),
  'entries',coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'player_id',e.player_id,'game_id',g.id,'amount_cents',e.amount_cents,'created_at',e.created_at,'voided',e.voided,'batch_id',e.batch_id) order by e.created_at,e.id) from public.poker_entries e where e.game_id=g.id and e.group_id=g.group_id),'[]'::jsonb),
  'cashouts',coalesce((select jsonb_agg(jsonb_build_object('player_id',c.player_id,'game_id',g.id,'amount_cents',c.amount_cents)) from public.poker_cashouts c where c.game_id=g.id and c.group_id=g.group_id),'[]'::jsonb),
  'round_returns',coalesce((select jsonb_agg(jsonb_build_object('player_id',rr.player_id,'game_id',g.id,'amount_cents',rr.amount_cents,'returned_at',rr.returned_at)) from public.poker_round_returns rr where rr.game_id=g.id and rr.group_id=g.group_id),'[]'::jsonb),
@@ -113,4 +113,14 @@ create or replace function poker_private.read_live_game(p_token uuid) returns js
 $$;
 create trigger audit_round_returns after insert on public.poker_round_returns for each row execute function poker_private.audit_change();
 create trigger audit_reconciliation after insert or update or delete on public.poker_reconciliations for each row execute function poker_private.audit_change();
+create function poker_private.read_live_photos(p_token uuid) returns jsonb language sql stable security definer set search_path='' as $
+select coalesce(jsonb_agg(jsonb_build_object('player_id',p.player_id,'photo',p.photo,'photo_rev',md5(p.photo))), '[]'::jsonb)
+from poker_private.live_links l join public.poker_roster r on r.game_id=l.game_id join public.poker_profiles p on p.player_id=r.player_id and p.group_id=r.group_id
+where l.token=p_token and p.share_photo and p.photo is not null
+$;
+revoke all on function poker_private.read_live_photos(uuid) from public,anon,authenticated;
+grant execute on function poker_private.read_live_photos(uuid) to anon,authenticated;
+create function public.poker_read_live_photos(p_token uuid) returns jsonb language sql stable set search_path='' as $select poker_private.read_live_photos(p_token)$;
+revoke all on function public.poker_read_live_photos(uuid) from public,anon,authenticated;
+grant execute on function public.poker_read_live_photos(uuid) to anon,authenticated;
 notify pgrst,'reload schema';
