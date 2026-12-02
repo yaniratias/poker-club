@@ -1,0 +1,3 @@
+alter table public.poker_payment_links drop constraint poker_payment_links_url_check;
+alter table public.poker_payment_links add constraint poker_payment_links_url_check check(length(url)<=2000 and ((method='paybox' and url ~ '^https://(([A-Za-z0-9-]+[.])*(payboxapp[.]com|paybox[.]co[.]il)|payboxapp[.]page[.]link)(/|$)') or (method='bit' and url ~ '^https://(([A-Za-z0-9-]+[.])*bitpay[.]co[.]il|public[.]bankhapoalim[.]co[.]il)(/|$)')));
+notify pgrst,'reload schema';
