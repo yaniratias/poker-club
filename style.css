@@ -136,3 +136,6 @@ nav{background:#142334;border-color:#46586b;z-index:3;flex-wrap:wrap}nav button{
 
 /* V8.5 personal stats and save status */
 #queue-status{font-size:13px;margin:4px 0 12px}.personal-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.personal-metrics>div{padding:12px;border:1px solid #506478;border-radius:10px;background:#263b4e;display:flex;flex-direction:column;gap:6px}.personal-metrics small{color:#c4d6e6;font-size:12px}.personal-metrics strong{font-size:18px;overflow-wrap:anywhere}.personal-ranks{display:grid;gap:7px}.rank-bar{display:grid;grid-template-columns:95px 1fr 35px;align-items:center;gap:8px;font-size:13px}.rank-track{height:12px;border-radius:8px;background:#465769;overflow:hidden}.rank-track i{height:100%;display:block;background:#e1c36c;border-radius:8px}.personal-chart{width:100%;height:auto;background:#192e40;border-radius:12px}.profile-row>.row:last-child{flex-wrap:wrap}.profile-row>.row:last-child button{font-size:12px;padding:7px 10px}
+
+/* V8.6 local entry sound */
+.sound-toggle{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #536b80;border-radius:12px;background:#263b4e;cursor:pointer}.sound-toggle input{width:22px;height:22px;min-height:22px;flex:0 0 22px;margin:0;accent-color:#2fc6a7}.sound-toggle span{font-weight:600;line-height:1.5}
